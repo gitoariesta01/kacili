@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV. Bunyanum Marshush Karya | Konstruksi & Pengadaan</title>
+    
+
+    <style>
+        :root {
+            --maroon: #800000;
+            --maroon-light: #a52a2a;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.9);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--white); color: #333; overflow-x: hidden; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: var(--white);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 5%; position: fixed; width: 100%; top: 0; z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+        .logo-container { display: flex; align-items: center; gap: 12px; }
+        .logo-img { width: 45px; height: 45px; border-radius: 5px; } /* Ganti src nanti */
+        .company-name { font-family: 'Montserrat'; font-size: 1.1rem; color: var(--maroon); line-height: 1.2; }
+
+        .nav-links { display: flex; list-style: none; gap: 20px; }
+        .nav-links a { text-decoration: none; color: #444; font-weight: 500; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--maroon); }
+
+        /* Mobile Toggle */
+        .menu-toggle { display: none; font-size: 1.5rem; color: var(--maroon); cursor: pointer; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&q=80&w=1500');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; color: white; padding: 20px;
+        }
+        .hero h1 { font-family: 'Montserrat'; font-size: clamp(2.5rem, 6vw, 4.5rem); text-transform: uppercase; margin-bottom: 15px; }
+        .hero p { font-size: clamp(1rem, 2vw, 1.5rem); letter-spacing: 5px; font-weight: 300; border-top: 2px solid white; padding-top: 15px; }
+
+        section { padding: 100px 8%; }
+        .section-header { font-family: 'Montserrat'; font-size: 2.5rem; color: var(--maroon); margin-bottom: 40px; text-align: center; }
+
+        /* --- 1. ABOUT --- */
+        #about { background-color: var(--white); }
+        .about-content { max-width: 900px; margin: 0 auto; text-align: justify; font-size: 1.1rem; line-height: 1.8; text-indent: 30px; }
+
+        /* --- 2. VISI MISI --- */
+        #visimisi { background: var(--maroon); color: white; }
+        #visimisi .section-header { color: white; }
+        .vm-container { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .vm-card { background: rgba(255,255,255,0.1); padding: 40px; border-radius: 15px; border-left: 5px solid white; }
+        .vm-card h3 { margin-bottom: 15px; font-size: 1.5rem; }
+
+        /* --- 3. SUB LAYANAN --- */
+        #sub-layanan { background: #f4f4f4; }
+        .sub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .sub-item { 
+            background: white; padding: 25px; border-radius: 10px; 
+            border-bottom: 4px solid var(--maroon); transition: var(--transition);
+            display: flex; align-items: center; gap: 15px;
+        }
+        .sub-item:hover { transform: translateY(-5px); background: var(--maroon); color: white; }
+        .sub-item i { font-size: 1.8rem; color: var(--maroon); transition: 0.3s; }
+        .sub-item:hover i { color: white; }
+        .sub-item span { font-weight: 800; color: var(--maroon-light); font-size: 0.9rem; display: block; }
+        .sub-item:hover span { color: #ffcccc; }
+        .sub-item p { font-weight: 600; line-height: 1.3; }
+
+        /* --- 4. SERVICES --- */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
+        .service-card { 
+            background: var(--light); border-radius: 15px; overflow: hidden; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: var(--transition);
+        }
+        .service-card:hover { transform: translateY(-10px); }
+        .service-img { width: 100%; height: 230px; object-fit: cover; }
+        .service-content { padding: 25px; }
+        .service-content h3 { color: var(--maroon); margin-bottom: 10px; font-size: 1.1rem; }
+        .service-content p { font-size: 0.9rem; color: #555; }
+        .loc-btn { display: inline-block; margin-top: 15px; color: var(--maroon); text-decoration: none; font-weight: bold; font-size: 0.85rem; }
+
+        /* --- 5. DIRECTOR MESSAGE --- */
+        .director-box { display: flex; align-items: center; gap: 50px; background: #f9f9f9; padding: 50px; border-radius: 30px; }
+        .dir-img { width: 500px; border-radius: 20px; box-shadow: -20px 20px 0 var(--maroon); }
+        .dir-text-area { flex: 1; }
+        .lang-switch { color: var(--maroon); font-weight: bold; cursor: pointer; text-decoration: underline; margin-bottom: 15px; display: inline-block; }
+
+        /* --- 6. CHOOSE US & 6. LEGALITAS --- */
+        .choose-card { background: var(--maroon); color: white; padding: 40px; border-radius: 20px; text-align: justify; margin: 0 auto; max-width: 800px; }
+        .legal-img { width: 100%; max-width: 500px; display: block; margin: 30px auto; border: 10px solid white; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+
+        /* --- 7. CONTACT --- */
+        #contact { background: #111; color: white; }
+        .contact-list { display: flex; flex-direction: column; gap: 25px; }
+        .contact-link { display: flex; align-items: center; gap: 20px; text-decoration: none; color: white; font-size: 1.1rem; transition: 0.3s; }
+        .contact-link:hover { color: #ff4d4d; transform: translateX(10px); }
+        .contact-link i { width: 50px; height: 50px; background: var(--maroon); display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+        .map-frame { width: 100%; height: 300px; border-radius: 20px; margin-top: 30px; filter: grayscale(1); }
+
+        /* --- MOBILE MENU SIDEBAR --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed; right: -100%; top: 0; height: 100vh; width: 70%;
+                background: var(--white); flex-direction: column; padding: 100px 40px;
+                transition: 0.5s; box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            }
+            .nav-links.active { right: 0; }
+            .menu-toggle { display: block; }
+            .vm-container, .director-box { grid-template-columns: 1fr; flex-direction: column; text-align: center; }
+            .dir-img { width: 100%; }
+            .hero h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo-container">
+            <img src="assets/bunyanum.png" alt="Logo BMK" class="logo-img">
+            <div class="company-name">CV. BUNYANUM<br>MARSHUSH KARYA</div>
+        </div>
+        <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+        <ul class="nav-links">
+            <li><a href="#about" onclick="toggleMenu()">Tentang</a></li>
+            <li><a href="#visimisi" onclick="toggleMenu()">Visi & Misi</a></li>
+            <li><a href="#sub-layanan" onclick="toggleMenu()">Sub Layanan</a> </li>
+            <li><a href="#services" onclick="toggleMenu()">Project</a></li>
+            <li><a href="#director" onclick="toggleMenu()">Pesan Direktur</a></li>
+            <li><a href="#contact" onclick="toggleMenu()">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <h1 data-aos="fade-up">Membangun berkelanjutan</h1>
+        <p data-aos="fade-up" data-aos-delay="300">Kualitas • Integritas • Profesionalisme</p>
+    </section>
+
+    <section id="about" data-aos="fade-up">
+        <h2 class="section-header">About Perusahaan</h2>
+        <div class="about-content"> CV. Bunyanum Marshush Karya adalah badan usaha yang bergerak di bidang jasa pelaksanaan konstruksi dan pengadaan, meliputi pekerjaan bangunan gedung dan pekerjaan sipil. Perusahaan menjalankan kegiatan usaha dengan berpedoman pada ketentuan peraturan perundang-undangan yang berlaku serta standar teknis konstruksi nasional.
+        </div>
+        <div class="about-content">Didukung oleh sumber daya manusia yang kompeten dan berpengalaman, CV. Bunyanum Marshush Karya melaksanakan setiap pekerjaan dengan mengutamakan pencapaian mutu, ketepatan waktu, dan efisiensi biaya. Dalam setiap pelaksanaan proyek, perusahaan menerapkan sistem manajemen Keselamatan dan Kesehatan Kerja (K3) serta memperhatikan aspek lingkungan dan keberlanjutan sebagai bagian dari tanggung jawab profesional.</div>
+        <div class="about-content">CV. Bunyanum Marshush Karya menerapkan prinsip tata kelola perusahaan yang baik dengan menjunjung tinggi integritas, transparansi, dan tertib administrasi. Seluruh kegiatan perencanaan, pelaksanaan, dan pengendalian pekerjaan dilakukan secara akuntabel guna memastikan kesesuaian dengan dokumen kontrak dan spesifikasi teknis.</div>
+        <div class="about-content">Dengan komitmen terhadap kualitas, kepatuhan terhadap regulasi, serta dukungan manajemen dan tenaga ahli yang profesional, CV. Bunyanum Marshush Karya siap menjadi mitra kerja yang andal dan terpercaya bagi instansi pemerintah maupun pihak swasta dalam mendukung pelaksanaan pembangunan infrastruktur dan sarana prasarana yang berkualitas dan berkelanjutan.</div>
+    </section>
+
+    <section id="visimisi">
+        <h2 class="section-header">Visi & Misi</h2>
+        <div class="vm-container">
+            <div class="vm-card" data-aos="fade-right">
+                <h3>Visi</h3>
+                <p>Menjadi perusahaan konstruksi yang unggul dan terpercaya dengan mengedepankan digitalisasi, inovasi teknologi, serta prinsip pembangunan berkelanjutan.</p>
+            </div>
+            <div class="vm-card" data-aos="fade-left">
+                <h3>Misi</h3>
+                <p>• menyelenggarakan jasa konstruksi yang memenuhi standar mutu waktu dan biaya sesuai peraturan undang-undang</p>
+                <p>• mengutamakan keselamtan dan kesehatan k3 serta perlindungan lingkungan dalam setiap pelaksanaan proyek</p>
+                <p>• Membangun kepercayaan pengguna jasa melalui kinerja yang transparan, tertib administrasi, dan bertanggung jawab</p>
+                <p>• Meningkatkan kompetensi sumber daya manusia secara berkelanjutan dan beretika profesional</p>
+                <p>• Mendukung program pembangunan pemerintah melalui hasil pekerjaan yang berkualitas dan dapat dipertanggungjawabkan.
+</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sub-layanan">
+        <h2 class="section-header">SUB KLASIFIKASI</h2>
+        <div class="sub-grid">
+            <div class="sub-item" data-aos="zoom-in">
+                <i class="fas fa-building"></i>
+                <div><span>BG001</span><p>KONSTRUKSI GEDUNG HUNIAN</p></div>
+            </div>
+            <div class="sub-item" data-aos="zoom-in" data-aos-delay="100">
+                <i class="fas fa-university"></i>
+                <div><span>BG006</span><p>KONSTRUKSI GEDUNG PENDIDIKAN</p></div>
+            </div>
+            <div class="sub-item" data-aos="zoom-in" data-aos-delay="200">
+                <i class="fas fa-icons"></i>
+                <div><span>BG008</span><p>KONSTRUKSI GEDUNG HIBURAN & OLAHRAGA</p></div>
+            </div>
+            <div class="sub-item" data-aos="zoom-in" data-aos-delay="300">
+                <i class="fas fa-road"></i>
+                <div><span>BS001</span><p>KONSTRUKSI BANGUNAN SIPIL JALAN</p></div>
+            </div>
+            <div class="sub-item" data-aos="zoom-in" data-aos-delay="400">
+                <i class="fas fa-water"></i>
+                <div><span>BS004</span><p>KONSTRUKSI IRIGASI & DRAINASE</p></div>
+            </div>
+            <div class="sub-item" data-aos="zoom-in" data-aos-delay="500">
+                <i class="fas fa-fill-drip"></i>
+                <div><span>BS010</span><p>PRASARANA SUMBER DAYA AIR</p></div>
+            </div>
+        </div>
+    </section>
+
+       <section id="services">
+        <div class="title-container">
+            <h2 class="section-title">PROJECT TERBARU</h2>
+            <div class="underline"></div>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-card" data-aos="fade-up">
+                <img src="assets/hunian.jpeg" class="service-img">
+                <div class="service-content">
+                    <h3> RUMAH TINGGAL</h3>
+                    <p>Owner: MR AMDA</p>
+                    <a href="https://www.google.com/maps/place/West+Pasaman+Regency,+West+Sumatra/@0.1879583,99.2780637,10z/data=!3m1!4b1!4m6!3m5!1s0x302a6c4bc1cda3df:0x734a30dd24123b52!8m2!3d0.2213005!4d99.634135!16zL20vMGdjOGw5?entry=ttu&g_ep=EgoyMDI2MDEwNy4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="loc-btn"><i class="fas fa-map-marker-alt"></i> Kabupaten Pasaman</a>
+                </div>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                <img src="assets/mushola.jpeg" class="service-img">
+                <div class="service-content">
+                    <h3>: MUSHALLA NURUL IKHLAS</h3>
+                    <p>Owner: SUSI DARTI (PENGURUS MUSHALLAH)</p>
+                    <a href="https://www.google.com/maps/place/Mushalla+Nurul+Ikhlas/@-0.839751,100.6607956,81m/data=!3m1!1e3!4m6!3m5!1s0x2e2b350063840e59:0x8d71784340e6dc65!8m2!3d-0.8396013!4d100.6610191!16s%2Fg%2F11wmx_zn_s?entry=ttu&g_ep=EgoyMDI2MDEwNy4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="loc-btn"><i class="fas fa-map-marker-alt"></i> Kabupaten Solok</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="toggle-btn-container">
+            <button class="btn-custom" id="btnSeeAll" onclick="toggleServices()">See All Services</button>
+        </div>
+    </section>
+
+    <section id="director">
+        <div class="director-box" data-aos="fade-up">
+            <img src="assets/direktur.jpeg" class="dir-img" alt="Direktur">
+            <div class="dir-text-area">
+                <h2 style="color:var(--maroon); margin-bottom:10px;">Director's Message</h2>
+                <span class="lang-switch" onclick="translateMsg()">Klik untuk Bahasa Indonesia</span>
+                <p id="msg-text" style="font-style: italic; line-height: 1.8; color: #555;">
+                    "In the midst of the rapid development of the construction industry, CV. Bunyanum Marshush Karya is committed to building not only structures, but also trust.
+                    <br>
+                    <br>
+                    We believe that quality construction is the result of careful planning, disciplined execution, and strong collaboration between the company, clients, and all stakeholders. Therefore, we consistently prioritize quality, workplace safety, and timely delivery in every project we undertake.
+                    <br>
+                    <br>
+Supported by experienced professionals and a strong commitment to industry standards, we are ready to be a reliable partner in delivering safe, efficient, and sustainable construction solutions.
+<br>
+                    <br>
+Thank you for the trust you have placed in us. Your confidence drives us to continuously grow and deliver our best"
+
+                </p>
+                <p style="margin-top:20px;"><strong>Sincerely,<br>Director<br>CV. Bunyanum Marshush Karya</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="choose">
+        <h2 class="section-header">CHOOSE US</h2>
+        <div class="choose-card" data-aos="flip-up">
+            <h3>Kepatuhan terhadap Regulasi & Standar Teknis</h3>
+            <p style="margin-top:15px;">1.Kepatuhan terhadap Regulasi dan Standar Teknis
+CV. Bunyanum Marshush Karya melaksanakan seluruh kegiatan usaha sesuai dengan peraturan perundang-undangan yang berlaku, standar teknis konstruksi, serta ketentuan kontrak, sehingga menjamin legalitas dan kesesuaian pekerjaan.
+<br>
+2.Komitmen terhadap Mutu, Waktu, dan Biaya Setiap proyek dikelola dengan perencanaan dan pengendalian yang terukur untuk memastikan pencapaian mutu pekerjaan, ketepatan waktu penyelesaian, dan efisiensi biaya sesuai dengan spesifikasi yang disepakati.
+<br>
+3.Sumber Daya Manusia yang Kompeten Perusahaan didukung oleh tenaga profesional yang memiliki kompetensi, pengalaman, dan pemahaman teknis di bidang konstruksi, serta berkomitmen menjalankan pekerjaan secara bertanggung jawab.
+<br>
+4.Penerapan Keselamatan dan Kesehatan Kerja (K3) CV. Bunyanum Marshush Karya menerapkan standar Keselamatan dan Kesehatan Kerja (K3) secara konsisten untuk menciptakan lingkungan kerja yang aman, mengurangi risiko kecelakaan kerja, dan menjamin kelancaran pelaksanaan proyek.
+<br>
+5.Tata Kelola Perusahaan yang Baik Perusahaan menjunjung tinggi prinsip integritas, transparansi, dan tertib administrasi dalam setiap tahapan pekerjaan, mulai dari perencanaan, pelaksanaan, hingga pelaporan, guna memastikan akuntabilitas kepada pengguna jasa.
+</p>
+        </div>
+    </section>
+
+    <section id="legalitas" style="background:#f4f4f4; text-align: center;">
+        <h2 class="section-header">Legalitas</h2>
+        <p>CV Bunyamum Marshush Karya</p>
+        <img src="https://via.placeholder.com/600x400/800000/FFFFFF?text=FOTO+LEGALITAS+PERUSAHAAN" class="legal-img" data-aos="zoom-in">
+    </section>
+
+    <section id="contact">
+        <h2 class="section-header" style="color:white; text-align: left;">Contact Informasi</h2>
+        <div class="contact-list">
+            <a href="https://goo.gl/maps/padang-location-link" target="_blank" class="contact-link">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Alamat: Kota Padang, Sumatera Barat (Google Maps)</span>
+            </a>
+            <a href="https://wa.me/6282172289465" target="_blank" class="contact-link">
+                <i class="fab fa-whatsapp"></i>
+                <span>Phone: 082172289465 (Klik WhatsApp)</span>
+            </a>
+            <a href="mailto:bunyamummars@gmail.com" class="contact-link">
+                <i class="fas fa-envelope"></i>
+                <span>Email: bunyamummars@gmail.com</span>
+            </a>
+            <a href="https://instagram.com/bunyanumk" target="_blank" class="contact-link">
+                <i class="fab fa-instagram"></i>
+                <span>Instagram: @bunyanumk</span>
+            </a>
+            <a href="https://tiktok.com/@bunyanumk" target="_blank" class="contact-link">
+                <i class="fab fa-tiktok"></i>
+                <span>TikTok: @bunyanumk</span>
+            </a>
+        </div>
+        <iframe class="map-frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127641.17382766606!2d100.316825!3d-0.947083!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2fd4b9a9d280ad05%3A0xad90d905aa7942!2sPadang%2C%20Kota%20Padang%2C%20Sumatera%20Barat!5e0!3m2!1sid!2sid!4v1625000000000" allowfullscreen="" loading="lazy"></iframe>
+    </section>
+
+    <footer style="background:#000; color:#555; text-align:center; padding:20px; font-size: 0.8rem;">
+        &copy; 2024 CV. Bunyanum Marshush Karya. All Rights Reserved.
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        }
+
+        // See All Services
+        let servicesVisible = false;
+        function toggleServices() {
+            const hidden = document.querySelectorAll('.hidden-services');
+            const btn = document.getElementById('btnSeeAll');
+            
+            servicesVisible = !servicesVisible;
+            
+            hidden.forEach(card => {
+                card.style.display = servicesVisible ? 'block' : 'none';
+            });
+
+            btn.innerText = servicesVisible ? 'Show Less' : 'See All Services';
+            
+            if(!servicesVisible) {
+                window.location.href = "#services";
+            }
+        }
+        
+
+        // Translation System
+        let isIndo = false;
+        function translateMsg() {
+            const text = document.getElementById('msg-text');
+            const btn = document.querySelector('.lang-switch');
+            const en = `"In the midst of the rapid development of the construction industry, CV. Bunyanum Marshush Karya is committed to building not only structures, but also trust.
+
+We believe that quality construction is the result of careful planning, disciplined execution, and strong collaboration between the company, clients, and all stakeholders. Therefore, we consistently prioritize quality, workplace safety, and timely delivery in every project we undertake.
+
+Supported by experienced professionals and a strong commitment to industry standards, we are ready to be a reliable partner in delivering safe, efficient, and sustainable construction solutions.
+
+Thank you for the trust you have placed in us. Your confidence drives us to continuously grow and deliver our best."`;
+            const id = `"Di tengah pesatnya perkembangan industri konstruksi, CV. Bunyanum Marshush Karya berkomitmen untuk membangun bukan hanya struktur, tetapi juga kepercayaan.
+
+Kami percaya bahwa konstruksi berkualitas adalah hasil dari perencanaan yang cermat, pelaksanaan yang disiplin, dan kolaborasi yang kuat antara perusahaan, klien, dan semua pemangku kepentingan. Oleh karena itu, kami secara konsisten memprioritaskan kualitas, keselamatan kerja, dan pengiriman tepat waktu dalam setiap proyek yang kami kerjakan.
+
+Didukung oleh para profesional berpengalaman dan komitmen yang kuat terhadap standar industri, kami siap menjadi mitra yang dapat diandalkan dalam memberikan solusi konstruksi yang aman, efisien, dan berkelanjutan.
+
+Terima kasih atas kepercayaan yang telah Anda berikan kepada kami. Kepercayaan Anda mendorong kami untuk terus berkembang dan memberikan yang terbaik."`;
+            
+            if(!isIndo) {
+                text.innerText = id;
+                btn.innerText = "View in English";
+            } else {
+                text.innerText = en;
+                btn.innerText = "Klik untuk Bahasa Indonesia";
+            }
+            isIndo = !isIndo;
+        }
+    </script>
+</body>
+</html>
